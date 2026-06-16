@@ -1,0 +1,144 @@
+.site-footer {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  margin-top: 4rem;
+  background: white;
+  border-top: 1px solid rgba(22, 36, 56, 0.08);
+}
+
+.site-footer__content {
+  padding-block: 2rem 0;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.site-footer__column {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.site-footer__column--aside {
+  gap: 2rem;
+}
+
+.site-footer__block {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.site-footer__list {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: #354159;
+  font-weight: 700;
+}
+
+.site-footer__list a {
+  text-decoration: none;
+  color: #4e5f7d;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.site-footer__social {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.site-footer__social-link {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: #18a957;
+  color: #fff;
+}
+
+.site-footer__social-link svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+}
+
+.site-footer__book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.35rem;
+}
+
+.site-footer__stores {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.site-footer__store-link {
+  display: inline-flex;
+  width: 151.75px;
+  background: #fff;
+}
+
+.site-footer__store-link img {
+  width: auto;
+}
+
+.site-footer__bottom {
+  margin-top: 2rem;
+  border-top: 1px solid rgba(22, 36, 56, 0.08);
+  background: #fafbfd;
+}
+
+.site-footer__bottom p {
+  margin: 0;
+  padding: 1.25rem 0 1.4rem;
+  color: #4e5f7d;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer__content {
+    padding-top: 1.5rem;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .site-footer__list {
+    gap: 1rem;
+  }
+
+  .site-footer__stores {
+    display: grid;
+  }
+
+  .site-footer__store-link {
+    min-width: 0;
+    width: 100%;
+  }
+}

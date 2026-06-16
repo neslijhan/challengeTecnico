@@ -1,0 +1,32 @@
+.cart-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 68px;
+  height: 40px;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 16px;
+  background: #eaf7fe;
+  color: #1a8ff1;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart-counter__icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.cart-counter strong {
+  font-family: font/font-family-body;
+  font-weight: 600;
+  font-style: Semi Bold;
+  font-size: font/14;
+  line-height: 14px;
+  letter-spacing: 21px;
+  text-align: center;
+  vertical-align: middle;
+}

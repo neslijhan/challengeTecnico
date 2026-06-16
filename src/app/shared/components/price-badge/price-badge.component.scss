@@ -1,0 +1,35 @@
+.price-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  width: 32px;
+  padding: 0.2rem 0.72rem 0.2rem 0.95rem;
+  background-color: #354159;
+  color: white;
+  font-weight: 600;
+  font-style: Semi Bold;
+  font-size: 10px;
+  line-height: 15;
+  letter-spacing: 0.1px;
+  text-align: center;
+  text-transform: uppercase;
+
+  white-space: nowrap;
+  -webkit-mask-image: url('/svg/price-badge.svg');
+  mask-image: url('/svg/price-badge.svg');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.price-badge--blue {
+  background-color: #00b1ff;
+}
+
+.price-badge--slate {
+  background-color: #354159;
+}

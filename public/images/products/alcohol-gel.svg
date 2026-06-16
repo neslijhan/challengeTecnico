@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" fill="none">
+  <rect width="640" height="640" rx="48" fill="#F4FDFB"/>
+  <rect x="250" y="110" width="140" height="70" rx="18" fill="#0EA5E9"/>
+  <rect x="210" y="150" width="220" height="340" rx="40" fill="#A7F3D0"/>
+  <rect x="240" y="250" width="160" height="110" rx="20" fill="#0EA5E9"/>
+  <text x="320" y="318" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="38" font-weight="700">Gel</text>
+</svg>

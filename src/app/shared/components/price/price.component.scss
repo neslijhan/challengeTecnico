@@ -1,0 +1,88 @@
+.price-block {
+  display: grid;
+  gap: 2px;
+}
+
+.price-block--compact {
+  gap: 0.1rem;
+}
+
+.price-line {
+  display: grid;
+  grid-template-columns: minmax(0, 55%) minmax(64px, 15%) minmax(96px, 20%) minmax(0px, 10%);
+  align-items: center;
+}
+
+.price-line--compact {
+  grid-template-columns: minmax(0, 70%) minmax(48px, 15%) minmax(56px, 15%);
+  column-gap: 0.5rem;
+}
+
+.price-value {
+  text-align: right;
+}
+
+.price-value--muted {
+  color: #7E8BA7;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.price-value--promo,
+.price-value--card {
+  font-size: 14px;
+}
+
+.price-cards {
+  justify-self: end;
+  min-width: 0;
+}
+
+.price-line--compact .price-cards {
+  justify-self: start;
+  transform: translateY(2px);
+}
+
+.price-line--compact .price-value {
+  justify-self: start;
+  text-align: left;
+}
+
+.price-line--compact .price-badge-slot {
+  justify-content: flex-end;
+}
+
+.price-cards--placeholder {
+  min-height: 1px;
+}
+
+.price-badge-slot {
+  display: inline-flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .price-line {
+    grid-template-columns: 1fr;
+  }
+
+  .price-line--compact {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .price-value {
+    text-align: left;
+    justify-self: start;
+  }
+
+  .price-cards {
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .price-badge-slot {
+    justify-content: flex-start;
+    min-width: 0;
+  }
+}

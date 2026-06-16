@@ -1,0 +1,27 @@
+<div class="variant-list" role="radiogroup" aria-label="Selecciona una presentación">
+  @for (variant of variants(); track variant.id) {
+    <button
+      type="button"
+      class="variant-card"
+      [class.is-active]="variant.id === selectedVariantId()"
+      [attr.aria-checked]="variant.id === selectedVariantId()"
+      role="radio"
+      (click)="selectVariant.emit(variant)"
+    >
+      <div class="variant-card__media">
+        @if (variant.imageUrl) {
+          <img [src]="variant.imageUrl" [alt]="variant.label" width="48" height="48" />
+        }
+      </div>
+
+      <div class="variant-card__copy">
+        <strong>{{ variant.label }}</strong>
+        @if (variant.description) {
+          <small>{{ variant.description }}</small>
+        }
+      </div>
+
+      <span class="variant-card__radio" aria-hidden="true"></span>
+    </button>
+  }
+</div>

@@ -1,0 +1,17 @@
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: #607089;
+  font-size: 0.95rem;
+}
+
+a {
+  color: #1a73b8;
+  text-decoration: none;
+}
+
+.separator {
+  color: #9aa6b2;
+}

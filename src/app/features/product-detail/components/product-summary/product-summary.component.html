@@ -1,0 +1,41 @@
+<section class="summary">
+  <p class="eyebrow">
+    <span class="eyebrow-label">Sobre 1 UN </span>
+    <span class="eyebrow-code">SKU {{ product().sku }}</span>
+  </p>
+  <h1>{{ product().name }}</h1>
+  <app-price [price]="product().price" />
+
+  <section class="summary-preview">
+    <ul class="bullets">
+      <li>¿Qué es {{ product().name }} y para qué se utiliza?</li>
+      <li>{{ product().shortDescription }}</li>
+    </ul>
+
+    <div class="summary-preview__footer">
+      <button
+        type="button"
+        class="summary-more"
+        (click)="handleOpenDescription($event)"
+      >
+        Ver más
+      </button>
+    </div>
+  </section>
+
+  <div class="variant-block">
+    <h2>Presentación: <span>{{ selectedVariant().label }}</span></h2>
+    <app-variant-selector
+      [variants]="product().variants"
+      [selectedVariantId]="selectedVariant().id"
+      (selectVariant)="selectedVariantId.set($event.id)"
+    />
+  </div>
+
+  <div class="actions">
+    <button type="button" class="primary" (click)="addToCart.emit(selectedVariant())">
+      Agregar al carrito
+    </button>
+    <app-favorite-button [ariaLabel]="'Guardar ' + product().name" />
+  </div>
+</section>

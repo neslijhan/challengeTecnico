@@ -1,0 +1,26 @@
+<div class="accordion">
+  @for (item of items(); track item.id) {
+    <section class="accordion-item" [attr.id]="item.id">
+      <button
+        type="button"
+        class="accordion-trigger"
+        [attr.aria-expanded]="isOpen(item.id)"
+        (click)="toggle(item.id)"
+      >
+        <span>{{ item.title }}</span>
+        <img
+          src="/svg/ChevronUp.svg"
+          alt=""
+          width="20"
+          height="20"
+          [class.is-open]="isOpen(item.id)"
+        />
+      </button>
+      @if (isOpen(item.id)) {
+        <div class="accordion-content">
+          <p>{{ item.content }}</p>
+        </div>
+      }
+    </section>
+  }
+</div>

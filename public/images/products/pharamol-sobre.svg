@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" fill="none">
+  <rect width="480" height="480" rx="40" fill="#F3FBF8"/>
+  <rect x="90" y="70" width="300" height="340" rx="26" fill="url(#paint0_linear)"/>
+  <rect x="130" y="190" width="220" height="90" rx="20" fill="#EF4444"/>
+  <text x="240" y="248" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="42" font-weight="700">Pharamol</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="90" y1="70" x2="390" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#16A34A"/>
+    </linearGradient>
+  </defs>
+</svg>

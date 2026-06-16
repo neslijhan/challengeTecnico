@@ -1,0 +1,42 @@
+<section class="related-products">
+  <header class="related-products__header">
+    <div class="related-products__heading">
+      <h2>{{ title() }}</h2>
+      <a [routerLink]="actionUrl()">{{ actionLabel() }}</a>
+    </div>
+
+    <div class="related-products__nav" aria-label="Controles del carrusel">
+      <app-carousel-nav-button
+        [direction]="'previous'"
+        [disabled]="!canScrollPrev()"
+        [ariaLabel]="'Ver productos anteriores'"
+        (click)="scroll('previous')"
+      />
+      <app-carousel-nav-button
+        [direction]="'next'"
+        [disabled]="!canScrollNext()"
+        [ariaLabel]="'Ver más productos'"
+        (click)="scroll('next')"
+      />
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="related-products__track related-products__track--loading">
+      @for (item of placeholders; track item) {
+        <app-skeleton [height]="680" />
+      }
+    </div>
+  } @else {
+    <div #track class="related-products__track" (scroll)="syncNavigation()">
+      @for (product of products(); track product.id) {
+        <div class="related-products__slide">
+          <app-related-product-card
+            [product]="product"
+            (addToCart)="addProductToCart(product, $event)"
+          />
+        </div>
+      }
+    </div>
+  }
+</section>

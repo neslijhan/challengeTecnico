@@ -1,0 +1,14 @@
+<button
+  type="button"
+  class="carousel-nav-button"
+  [disabled]="disabled()"
+  [attr.aria-label]="ariaLabel()"
+>
+  <img
+    [src]="iconSrc()"
+    alt=""
+    width="32"
+    height="32"
+    [class.carousel-nav-button__icon--flipped]="shouldFlip()"
+  />
+</button>

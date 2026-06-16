@@ -1,0 +1,33 @@
+<section class="catalog-page">
+  <div class="layout-container catalog-page__container">
+    <header class="catalog-heading">
+      <div class="catalog-heading__group">
+        <h1>Productos</h1>
+        <p>
+          Grilla inicial con data mock, navegación a PDP y estados simulados para el flujo mínimo del
+          challenge.
+        </p>
+      </div>
+      <a routerLink="/productos" [queryParams]="{ state: 'error' }" class="ghost-action">
+        Simular error
+      </a>
+    </header>
+
+    @if (vm().loading) {
+      <section class="catalog-grid catalog-grid--loading">
+        @for (item of placeholders; track item) {
+          <app-skeleton [height]="605" />
+        }
+      </section>
+    } @else if (vm().error) {
+      <app-error-state
+        title="No pudimos cargar el catálogo"
+        description="La simulación de error está activa. Vuelve al listado para recuperar la vista."
+        actionLabel="Recargar catálogo"
+        actionUrl="/productos"
+      />
+    } @else if (vm().products.length) {
+      <app-product-grid [products]="vm().products" (addToCart)="handleAddToCart($event.product, $event.variant)" />
+    }
+  </div>
+</section>

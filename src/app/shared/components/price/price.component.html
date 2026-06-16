@@ -1,0 +1,104 @@
+@if (layout() === 'compact') {
+  <div class="price-block price-block--compact">
+    <div class="price-line price-line--compact">
+      <span class="price-value price-text-value price-text-value--compact price-text-value--compact-muted price-value--muted">
+        {{ price().regular.amount | currency: 'PEN' : 'symbol-narrow' : '1.2-2' }}
+      </span>
+      <span class="price-cards price-cards--placeholder" aria-hidden="true"></span>
+      <span class="price-badge-slot" aria-hidden="true"></span>
+    </div>
+
+    @if (hasPromotion(price().promotional)) {
+      <div class="price-line price-line--compact">
+        <strong class="price-value price-text-value price-text-value--compact price-text-value--compact-strong price-value--promo">
+          {{ price().promotional!.amount | currency: 'PEN' : 'symbol-narrow' : '1.2-2' }}
+        </strong>
+        <span class="price-cards price-cards--placeholder" aria-hidden="true"></span>
+        <span class="price-badge-slot">
+          @if (badge(price().promotional); as promotionBadge) {
+            <app-price-badge
+              [color]="promotionBadge.color"
+              [value]="promotionBadge.value"
+              [percentage]="promotionBadge.isPercentage ?? true"
+            />
+          }
+        </span>
+      </div>
+    }
+
+    @if (hasPromotion(price().cardExclusive)) {
+      <div class="price-line price-line--compact">
+        <strong class="price-value price-text-value price-text-value--compact price-text-value--compact-strong price-value--card">
+          {{ price().cardExclusive!.amount | currency: 'PEN' : 'symbol-narrow' : '1.2-2' }}
+        </strong>
+        <span class="price-cards">
+          @if (hasCards(price().cardExclusive)) {
+            <app-payment-card-icons [cards]="price().cardExclusive!.applicableCards!" />
+          }
+        </span>
+        <span class="price-badge-slot">
+          @if (badge(price().cardExclusive); as cardBadge) {
+            <app-price-badge
+              [color]="cardBadge.color"
+              [value]="cardBadge.value"
+              [percentage]="cardBadge.isPercentage ?? true"
+            />
+          }
+        </span>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="price-block">
+    <div class="price-line">
+      <span class="price-label price-text-label">Precio regular</span>
+      <span class="price-label price-cards price-cards--placeholder" aria-hidden="true"></span>
+      <span class="price-label price-value price-text-label price-text-value price-value--muted">
+        {{ price().regular.amount | currency: 'PEN' : 'symbol-narrow' : '1.2-2' }}
+      </span>
+      <span class="price-badge-slot" aria-hidden="true"></span>
+    </div>
+
+    @if (hasPromotion(price().promotional)) {
+      <div class="price-line">
+        <span class="price-label price-text-label">Precio promocional</span>
+        <span class="price-cards price-cards--placeholder" aria-hidden="true"></span>
+        <strong class="price-value price-text-value price-value--promo">
+          {{ price().promotional!.amount | currency: 'PEN' : 'symbol-narrow' : '1.2-2' }}
+        </strong>
+        <span class="price-badge-slot">
+          @if (badge(price().promotional); as promotionBadge) {
+            <app-price-badge
+              [color]="promotionBadge.color"
+              [value]="promotionBadge.value"
+              [percentage]="promotionBadge.isPercentage ?? true"
+            />
+          }
+        </span>
+      </div>
+    }
+
+    @if (hasPromotion(price().cardExclusive)) {
+      <div class="price-line">
+        <span class="price-label price-text-label">Exclusivo con tarjeta</span>
+        <span class="price-cards">
+          @if (hasCards(price().cardExclusive)) {
+            <app-payment-card-icons [cards]="price().cardExclusive!.applicableCards!" />
+          }
+        </span>
+        <strong class="price-value price-text-value price-value--card">
+          {{ price().cardExclusive!.amount | currency: 'PEN' : 'symbol-narrow' : '1.2-2' }}
+        </strong>
+        <span class="price-badge-slot">
+          @if (badge(price().cardExclusive); as cardBadge) {
+            <app-price-badge
+              [color]="cardBadge.color"
+              [value]="cardBadge.value"
+              [percentage]="cardBadge.isPercentage ?? true"
+            />
+          }
+        </span>
+      </div>
+    }
+  </div>
+}

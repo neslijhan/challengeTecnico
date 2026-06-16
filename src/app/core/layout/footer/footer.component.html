@@ -1,0 +1,55 @@
+<footer class="site-footer">
+  <div class="layout-container site-footer__content">
+    <div class="site-footer__grid">
+      @for (group of linkGroups; track group.title + $index) {
+        <section class="site-footer__column">
+          <h2>{{ group.title }}</h2>
+          <ul class="site-footer__list">
+            @for (link of group.links; track link + $index) {
+              <li>
+                <a href="#">{{ link }}</a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="site-footer__column site-footer__column--aside">
+        <div class="site-footer__block">
+          <h2>Síguenos en</h2>
+          <div class="site-footer__social">
+            @for (social of socialLinks; track social.label) {
+              <a class="site-footer__social-link" [href]="social.href" [attr.aria-label]="social.label">
+                <img [src]="social.iconSrc" [alt]="social.label" width="24" height="24" />
+              </a>
+            }
+          </div>
+        </div>
+
+        <div class="site-footer__block">
+          <h2>Libro de reclamaciones</h2>
+          <a class="site-footer__book" href="#" aria-label="Libro de reclamaciones">
+            <img src="/svg/book.svg" alt="Libro de reclamaciones" width="96" height="56" />
+          </a>
+        </div>
+
+        <div class="site-footer__block">
+          <h2>Descarga nuestra app en</h2>
+          <div class="site-footer__stores">
+            @for (store of storeLinks; track store.label) {
+              <a class="site-footer__store-link" [href]="store.href" [attr.aria-label]="store.label">
+                <img [src]="store.iconSrc" [alt]="store.label" height="48" />
+              </a>
+            }
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="layout-container">
+      <p>Copyright © Inkafarma 2026 Todos los derechos reservados</p>
+    </div>
+  </div>
+</footer>

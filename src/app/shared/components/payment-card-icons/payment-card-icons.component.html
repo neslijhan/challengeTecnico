@@ -1,0 +1,10 @@
+<div class="payment-icons" aria-label="Tarjetas aplicables">
+  @for (card of resolvedCards(); track card.code) {
+    <img
+      [src]="card.iconSrc"
+      [alt]="card.alt"
+      [width]="20"
+      [height]="20"
+    />
+  }
+</div>

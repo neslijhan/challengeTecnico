@@ -1,0 +1,22 @@
+.carousel-nav-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel-nav-button:disabled {
+  cursor: not-allowed;
+}
+
+.carousel-nav-button img {
+  display: block;
+}
+
+.carousel-nav-button__icon--flipped {
+  transform: rotate(180deg);
+}

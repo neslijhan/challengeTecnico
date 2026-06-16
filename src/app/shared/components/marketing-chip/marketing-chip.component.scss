@@ -1,0 +1,22 @@
+.marketing-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: #f1f4fa;
+  color: #7e8ba7;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.marketing-chip img {
+  flex: 0 0 auto;
+}
+
+.marketing-chip--blue {
+  background: #eaf6ff;
+  color: #1a8ff1;
+}

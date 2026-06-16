@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" fill="none">
+  <rect width="640" height="640" rx="48" fill="#F8FAFC"/>
+  <rect x="70" y="160" width="500" height="250" rx="32" fill="#DBF4FF"/>
+  <ellipse cx="320" cy="286" rx="140" ry="74" fill="white"/>
+  <text x="320" y="306" text-anchor="middle" fill="#EF4444" font-family="Arial, sans-serif" font-size="62" font-weight="700">Huggies</text>
+</svg>

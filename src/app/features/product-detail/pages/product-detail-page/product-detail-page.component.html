@@ -1,0 +1,57 @@
+<section class="product-page">
+  <div class="product-page__container">
+    <app-breadcrumb [crumbs]="breadcrumbs()" />
+  </div>
+
+  @if (facade.loading()) {
+    <div class="product-page__container">
+      <section class="pdp-card pdp-card--loading">
+        <app-skeleton [height]="580" />
+        <app-skeleton [height]="580" />
+      </section>
+    </div>
+  } @else if (facade.error()) {
+    <div class="product-page__container">
+      <app-error-state
+        title="No pudimos cargar la PDP"
+        description="Intenta nuevamente o vuelve al catálogo para seguir navegando."
+        actionLabel="Volver al catálogo"
+        actionUrl="/productos"
+      />
+    </div>
+  } @else if (facade.product(); as product) {
+    <div class="product-page__container">
+      <article class="pdp-card" itemscope itemtype="https://schema.org/Product">
+        <app-product-gallery [images]="product.images" />
+        <app-product-summary
+          [product]="product"
+          [descriptionAnchor]="'long-description'"
+          (openDescription)="openLongDescription($event)"
+          (addToCart)="handleAddToCart(product, $event)"
+        />
+      </article>
+    </div>
+
+    <div class="product-page__container">
+      <section id="product-description" class="pdp-section">
+        <app-product-description
+          [product]="product"
+          [openItemIds]="openDescriptionSections()"
+          (openItemIdsChange)="openDescriptionSections.set($event)"
+        />
+      </section>
+    </div>
+
+    <div class="product-page__container">
+      <section class="pdp-section">
+        <app-related-products
+          [products]="facade.relatedProducts()"
+          [loading]="facade.relatedLoading()"
+          [title]="'Lo más buscado'"
+          [actionLabel]="'Mostrar más'"
+          [actionUrl]="'/productos'"
+        />
+      </section>
+    </div>
+  }
+</section>

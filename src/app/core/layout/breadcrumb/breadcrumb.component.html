@@ -1,0 +1,11 @@
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <a routerLink="/productos">Inicio</a>
+  @for (crumb of crumbs(); track crumb.label) {
+    <span class="separator">›</span>
+    @if (crumb.url) {
+      <a [routerLink]="crumb.url">{{ crumb.label }}</a>
+    } @else {
+      <span>{{ crumb.label }}</span>
+    }
+  }
+</nav>

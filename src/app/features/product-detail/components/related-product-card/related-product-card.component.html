@@ -1,0 +1,52 @@
+<article
+  class="related-product-card"
+  [class.related-product-card--listing]="appearance() === 'listing'"
+>
+  <a class="related-product-card__media" [routerLink]="['/producto', product().slug]">
+    <div class="related-product-card__image-shell">
+      <img
+        [ngSrc]="cardImage().url"
+        [alt]="cardImage().alt"
+        width="318"
+        height="280"
+        loading="lazy"
+      />
+
+      @if (appearance() === 'rich' && product().relatedCard?.hasHalfPriceSticker) {
+        <img
+          class="related-product-card__sticker"
+          src="/svg/sales-off.svg"
+          alt="Promoción segunda unidad a mitad de precio"
+          width="72"
+          height="72"
+        />
+      }
+    </div>
+  </a>
+
+  <div class="related-product-card__body">
+    <p class="related-product-card__variant">{{ product().variantLabel }}</p>
+    <a class="related-product-card__title-link" [routerLink]="['/producto', product().slug]">
+      <h3>{{ product().name }}</h3>
+    </a>
+
+    @if (appearance() === 'rich' && product().relatedCard?.chips?.length) {
+      <div class="related-product-card__chips">
+        @for (chip of product().relatedCard!.chips!; track chip.type + chip.label) {
+          <app-marketing-chip [type]="chip.type" [label]="chip.label" />
+        }
+      </div>
+    }
+
+    <app-price [price]="product().price" [layout]="'compact'" />
+
+    <div class="related-product-card__actions">
+      <button type="button" class="related-product-card__cta" (click)="addToCart.emit(primaryVariant())">
+        Agregar al carrito
+      </button>
+      @if (appearance() === 'rich') {
+        <app-favorite-button [ariaLabel]="'Guardar ' + product().name" />
+      }
+    </div>
+  </div>
+</article>

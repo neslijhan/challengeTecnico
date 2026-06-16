@@ -1,0 +1,7 @@
+<span
+  class="price-badge"
+  [class.price-badge--blue]="color() === 'blue'"
+  [class.price-badge--slate]="color() === 'slate'"
+>
+  {{prefix()}}{{value()}}@if(percentage()){%}
+</span>
